@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Peptide Catalog | Peptides Glow</title>
+  <meta name="description" content="Browse our full catalog of third-party verified research peptides including BPC-157, GHK-Cu, TB-500, Retatrutide and more.">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="headerHost"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Research Compounds</h1>
+      <p>Browse our collection of premium research-grade peptides.</p>
+      <p style="font-size:.875rem;margin-top:1rem;color:hsl(var(--primary));font-weight:600">⚗️ Each compound undergoes independent US-based testing for 99.4%+ verified purity.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem">
+    <div class="container">
+      <div class="catalog-toolbar">
+        <div class="filter-pills" id="filterPills">
+          <button class="filter-pill active" data-area="All">All</button>
+          <button class="filter-pill" data-area="Tissue Repair">Tissue Repair</button>
+          <button class="filter-pill" data-area="Metabolic Research">Metabolic Research</button>
+          <button class="filter-pill" data-area="Skin Science">Skin Science</button>
+          <button class="filter-pill" data-area="Neuroprotection">Neuroprotection</button>
+          <button class="filter-pill" data-area="Longevity Research">Longevity Research</button>
+        </div>
+        <span class="catalog-count" id="catalogCount"></span>
+      </div>
+      <div class="product-grid" id="catalogGrid">
+        <div style="grid-column:1/-1;text-align:center;padding:3rem;color:hsl(var(--muted-foreground))">Loading catalog…</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footerHost"></div>
+
+  <script src="common.js"></script>
+  <script>
+    var areaFilter = 'All';
+    function getParam(name) {
+      var m = new URLSearchParams(location.search).get(name);
+      return m;
+    }
+    var urlArea = getParam('area');
+    if (urlArea) areaFilter = urlArea;
+
+    fetch('products.json').then(function (r) { return r.json(); }).then(function (products) {
+      var grid = document.getElementById('catalogGrid');
+      var count = document.getElementById('catalogCount');
+
+      function card(p) {
+        var disc = (p.original_price && p.original_price > p.current_price)
+          ? '<span class="badge-discount">' + Math.round((1 - p.current_price / p.original_price) * 100) + '% OFF</span>' : '';
+        var stock = !p.in_stock ? '<span class="badge-out">Out of Stock</span>'
+          : (p.stock_quantity <= 5 ? '<span class="badge-low">Low Stock</span>' : '');
+        return '<a class="product-card" href="product.html?id=' + encodeURIComponent(p.id) + '">' +
+          '<div class="product-img-wrap">' +
+            '<img class="product-img" src="' + p.image_url + '" alt="' + p.name + '" loading="lazy">' +
+            '<div class="product-badge">' + disc + stock + '</div>' +
+          '</div>' +
+          '<div class="product-body">' +
+            '<div class="product-area">' + p.area + '</div>' +
+            '<div class="product-name">' + p.name + '</div>' +
+            '<div class="product-size">' + p.size + ' · Lyophilized Powder</div>' +
+            '<div class="product-desc">' + p.description + '</div>' +
+            '<div class="product-price-row">' +
+              '<span class="price-current">$' + p.current_price + '</span>' +
+              (p.original_price ? '<span class="price-original">$' + p.original_price + '</span>' : '') +
+            '</div>' +
+            '<button class="btn btn-secondary btn-sm press-effect product-cta" onclick="event.preventDefault();event.stopPropagation();window.PGAddToCart(\'' + p.id + '\',\'' + p.name.replace(/'/g, "\\'") + '\',' + p.current_price + ',\'' + p.size + '\',\'' + p.image_url + '\')">Add to Cart</button>' +
+          '</div>' +
+        '</a>';
+      }
+
+      function render() {
+        var list = areaFilter === 'All' ? products : products.filter(function (p) { return p.area === areaFilter; });
+        grid.innerHTML = list.length ? list.map(card).join('') : '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:hsl(var(--muted-foreground))">No products in this category yet.</div>';
+        count.textContent = list.length + ' product' + (list.length === 1 ? '' : 's');
+      }
+
+      document.querySelectorAll('.filter-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          document.querySelectorAll('.filter-pill').forEach(function (p) { p.classList.remove('active'); });
+          pill.classList.add('active');
+          areaFilter = pill.getAttribute('data-area');
+          render();
+        });
+      });
+
+      // sync active pill with URL param
+      if (urlArea) {
+        document.querySelectorAll('.filter-pill').forEach(function (p) {
+          if (p.getAttribute('data-area') === urlArea) { p.classList.add('active'); } else { p.classList.remove('active'); }
+        });
+      }
+      render();
+    }).catch(function () {
+      document.getElementById('catalogGrid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:hsl(var(--muted-foreground))">Catalog failed to load.</div>';
+    });
+  </script>
+</body>
+</html>

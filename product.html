@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product | Peptides Glow</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="headerHost"></div>
+
+  <section class="product-page">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a><span>/</span><a href="catalog.html">Catalog</a><span>/</span><span id="crumbName">Product</span>
+      </div>
+      <div id="productRoot"><!-- JS fills --></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">You May Also Like</div>
+        <h2 class="section-title">Related Compounds</h2>
+      </div>
+      <div class="related-grid" id="relatedGrid"><!-- JS fills --></div>
+    </div>
+  </section>
+
+  <div id="footerHost"></div>
+
+  <script src="common.js"></script>
+  <script>
+    var id = new URLSearchParams(location.search).get('id');
+    var PRODUCTS = [];
+
+    fetch('products.json').then(function (r) { return r.json(); }).then(function (products) {
+      PRODUCTS = products;
+      var p = products.find(function (x) { return x.id === id; });
+      var root = document.getElementById('productRoot');
+
+      if (!p) {
+        root.innerHTML = '<div class="empty-state"><h2>Product Not Found</h2><p>The product you\'re looking for doesn\'t exist or has been removed.</p><a href="catalog.html" class="btn btn-primary">Back to Catalog</a></div>';
+        return;
+      }
+      document.title = p.name + ' | Peptides Glow';
+      document.getElementById('crumbName').textContent = p.name;
+
+      var disc = (p.original_price && p.original_price > p.current_price)
+        ? '<span class="badge-discount">' + Math.round((1 - p.current_price / p.original_price) * 100) + '% OFF</span>' : '';
+      var stockHtml = p.in_stock
+        ? '<div class="stock-status"><span class="stock-dot"></span>In Stock — Ships within 24h</div>'
+        : '<div class="stock-status" style="color:hsl(var(--destructive))"><span class="stock-dot" style="background:hsl(var(--destructive))"></span>Out of Stock</div>';
+      var researchTags = (p.research || []).map(function (r) { return '<span class="research-tag">' + r + '</span>'; }).join('');
+
+      root.innerHTML =
+        '<div class="product-layout">' +
+          '<div class="product-gallery">' +
+            '<img src="' + p.image_url + '" alt="' + p.name + '">' +
+            '<div class="product-badge">' + disc + '</div>' +
+          '</div>' +
+          '<div class="product-info">' +
+            '<div class="product-area">' + p.area + '</div>' +
+            '<h1>' + p.name + '</h1>' +
+            '<div class="product-size">' + p.size + ' · Lyophilized Powder</div>' +
+            stockHtml +
+            '<p class="product-desc-long">' + p.description + '</p>' +
+            '<div class="product-price-big">' +
+              '<span class="current">$' + p.current_price + '</span>' +
+              (p.original_price ? '<span class="original">$' + p.original_price + '</span>' : '') +
+            '</div>' +
+            '<div class="research-tags">' + researchTags + '</div>' +
+            '<div class="storage-note">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>' +
+              '<span><strong>Storage:</strong> ' + p.storage + '</span>' +
+            '</div>' +
+            '<div class="product-actions">' +
+              '<button class="btn btn-primary btn-lg press-effect" onclick="window.PGAddToCart(\'' + p.id + '\',\'' + p.name.replace(/'/g, "\\'") + '\',' + p.current_price + ',\'' + p.size + '\',\'' + p.image_url + '\')">Add to Cart — $' + p.current_price + '</button>' +
+              '<a class="btn btn-outline btn-lg press-effect" href="blog/' + (p.slug || '') + '">Read the Research</a>' +
+            '</div>' +
+            '<div class="product-warning">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' +
+              '<span>For research use only. Not for human or animal consumption. Not a drug, food additive, cosmetic, or dietary supplement.</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      // Related: same area, exclude self, fill to 4
+      var related = products.filter(function (x) { return x.area === p.area && x.id !== p.id; });
+      if (related.length < 4) {
+        products.forEach(function (x) {
+          if (related.length >= 4) return;
+          if (x.area !== p.area && x.id !== p.id && !related.some(function (r) { return r.id === x.id; })) related.push(x);
+        });
+      }
+      related = related.slice(0, 4);
+      document.getElementById('relatedGrid').innerHTML = related.map(function (r) {
+        return '<a class="product-card" href="product.html?id=' + encodeURIComponent(r.id) + '">' +
+          '<div class="product-img-wrap"><img class="product-img" src="' + r.image_url + '" alt="' + r.name + '" loading="lazy">' +
+          (r.original_price ? '<div class="product-badge"><span class="badge-discount">' + Math.round((1 - r.current_price / r.original_price) * 100) + '% OFF</span></div>' : '') +
+          '</div>' +
+          '<div class="product-body">' +
+            '<div class="product-area">' + r.area + '</div>' +
+            '<div class="product-name">' + r.name + '</div>' +
+            '<div class="product-size">' + r.size + '</div>' +
+            '<div class="product-price-row"><span class="price-current">$' + r.current_price + '</span>' +
+            (r.original_price ? '<span class="price-original">$' + r.original_price + '</span>' : '') + '</div>' +
+          '</div>' +
+        '</a>';
+      }).join('');
+    });
+  </script>
+</body>
+</html>

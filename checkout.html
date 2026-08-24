@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Checkout | Peptides Glow</title>
+  <meta name="description" content="Secure checkout for in-vitro research use only.">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="headerHost"></div>
+
+  <section class="section">
+    <div class="container" style="max-width:56rem">
+      <div class="section-head">
+        <div class="section-eyebrow">Secure Checkout</div>
+        <h2 class="section-title">Premium Research Compounds</h2>
+        <p class="section-sub">Encrypted end to end · for in-vitro research use only</p>
+      </div>
+
+      <div style="display:grid;gap:2rem;grid-template-columns:1fr" class="checkout-layout">
+        <div style="background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:1rem;padding:1.5rem">
+          <h3 style="font-size:1.125rem;font-weight:700;margin-bottom:1rem;font-family:'Outfit',sans-serif">Where should we send your order?</h3>
+          <div style="display:grid;gap:.75rem;grid-template-columns:1fr 1fr">
+            <input class="newsletter-input" style="grid-column:1/-1" placeholder="Full name" aria-label="Full name">
+            <input class="newsletter-input" style="grid-column:1/-1" type="email" placeholder="Email — where we'll send your order updates" aria-label="Email">
+            <input class="newsletter-input" style="grid-column:1/-1" placeholder="Street address" aria-label="Street address">
+            <input class="newsletter-input" placeholder="City" aria-label="City">
+            <input class="newsletter-input" placeholder="State" aria-label="State">
+            <input class="newsletter-input" placeholder="ZIP" aria-label="ZIP">
+            <input class="newsletter-input" placeholder="Phone" aria-label="Phone">
+          </div>
+
+          <h3 style="font-size:1.125rem;font-weight:700;margin:1.5rem 0 1rem;font-family:'Outfit',sans-serif">Payment</h3>
+          <div style="display:grid;gap:.75rem;grid-template-columns:1fr 1fr">
+            <button class="btn btn-outline press-effect" style="justify-content:flex-start;height:auto;padding:1rem;border-radius:.75rem">
+              <span style="font-weight:700">💳</span>
+              <span style="text-align:left;margin-left:.5rem"><span style="display:block;font-weight:600">Pay with Card or Apple Pay</span><span style="display:block;font-size:.75rem;color:hsl(var(--muted-foreground))">Visa, Mastercard, Amex, Apple Pay & Google Pay. Secure hosted checkout.</span></span>
+            </button>
+            <button class="btn btn-outline press-effect" style="justify-content:flex-start;height:auto;padding:1rem;border-radius:.75rem">
+              <span style="font-weight:700">🏦</span>
+              <span style="text-align:left;margin-left:.5rem"><span style="display:block;font-weight:600">Pay with ValidiFI</span><span style="display:block;font-size:.75rem;color:hsl(var(--muted-foreground))">Log in to your bank in one tap — no routing or account number to type.</span></span>
+            </button>
+          </div>
+
+          <div style="margin-top:1.5rem;border:1px solid hsl(var(--border));border-radius:.75rem;padding:1rem">
+            <label style="display:flex;gap:.75rem;align-items:flex-start;cursor:pointer">
+              <input type="checkbox" style="margin-top:.25rem;width:1.125rem;height:1.125rem;accent-color:hsl(var(--primary))" id="researchCheck">
+              <span style="font-size:.875rem;line-height:1.5">I confirm I am at least 21 and purchasing for in-vitro research purposes only, and agree to the <a href="terms.html" style="color:hsl(var(--primary));text-decoration:underline">Terms &amp; Conditions</a>. All sales are final.</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:1rem;padding:1.5rem;align-self:start">
+          <h3 style="font-size:1.125rem;font-weight:700;margin-bottom:1rem;font-family:'Outfit',sans-serif">Order Summary</h3>
+          <div id="checkoutItems" style="font-size:.875rem;margin-bottom:1rem"></div>
+          <div style="display:flex;justify-content:space-between;font-size:.875rem;color:hsl(var(--muted-foreground));padding:.5rem 0">
+            <span>Shipping</span><span id="checkoutShipping">Free</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1.125rem;padding-top:1rem;border-top:1px solid hsl(var(--border))">
+            <span>Total due today</span><span id="checkoutTotal">$0.00</span>
+          </div>
+          <button class="btn btn-primary btn-lg press-effect w-full" style="margin-top:1.5rem" id="payBtn" disabled>Review &amp; Pay</button>
+          <p style="font-size:.75rem;color:hsl(var(--muted-foreground));text-align:center;margin-top:1rem">🔒 256-bit TLS encryption · bank-level security<br>Your bank details are encrypted and never stored on our servers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footerHost"></div>
+  <script src="common.js"></script>
+  <script>
+    function money(n) { return '$' + n.toFixed(2); }
+    function render() {
+      var cart = window.PGCartItems();
+      var itemsEl = document.getElementById('checkoutItems');
+      var total = cart.reduce(function (s, i) { return s + i.qty * i.price; }, 0);
+      if (!cart.length) {
+        itemsEl.innerHTML = '<div class="empty-state" style="padding:2rem 0"><p>Your cart is empty.</p><a href="catalog.html" class="btn btn-outline btn-sm">Browse Catalog</a></div>';
+      } else {
+        itemsEl.innerHTML = cart.map(function (i) {
+          return '<div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px dashed hsl(var(--border))">' +
+            '<span>' + i.name + ' <span style="color:hsl(var(--muted-foreground))">× ' + i.qty + '</span></span>' +
+            '<span>' + money(i.price * i.qty) + '</span></div>';
+        }).join('');
+      }
+      document.getElementById('checkoutTotal').textContent = money(total);
+      document.getElementById('checkoutShipping').textContent = total >= 150 || total === 0 ? 'Free' : 'Free';
+    }
+    document.getElementById('researchCheck').addEventListener('change', function () {
+      document.getElementById('payBtn').disabled = !this.checked || window.PGCartCount() === 0;
+    });
+    document.getElementById('payBtn').addEventListener('click', function () {
+      alert('Demo: payment would be processed here via secure hosted checkout (Stripe / ValidiFI).\n\nAll sales are final. For in-vitro research use only.');
+    });
+    render();
+  </script>
+</body>
+</html>

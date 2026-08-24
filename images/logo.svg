@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e63973"/>
+      <stop offset="1" stop-color="#b32a5c"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e5f8a"/>
+      <stop offset="1" stop-color="#244a6b"/>
+    </linearGradient>
+  </defs>
+  <!-- flask body -->
+  <path d="M20 4h8v13.5L37 34.5A6 6 0 0 1 32 43H16a6 6 0 0 1-5-9.5L20 17.5V4z" fill="url(#g)"/>
+  <!-- neck -->
+  <rect x="19" y="2" width="10" height="5" rx="1.5" fill="#b32a5c"/>
+  <!-- liquid -->
+  <path d="M20 24l-6.6 10A5 5 0 0 0 17 41h14a5 5 0 0 0 3.6-7L28 24v-6.5h-8V24z" fill="url(#b)" opacity="0.92"/>
+  <!-- shine -->
+  <path d="M21.5 5.5h5v13l8.6 13.2a4.2 4.2 0 0 1-1.1 5.4" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- bubbles -->
+  <circle cx="22.5" cy="29" r="1.1" fill="#fff" opacity="0.7"/>
+  <circle cx="26" cy="33" r="0.85" fill="#fff" opacity="0.55"/>
+  <circle cx="23.5" cy="36.5" r="0.7" fill="#fff" opacity="0.45"/>
+</svg>

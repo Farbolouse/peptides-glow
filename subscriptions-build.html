@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build Your Subscription | Peptides Glow</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="headerHost"></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="breadcrumbs" style="margin-bottom:1.5rem">
+        <a href="subscriptions.html">Subscriptions</a><span>/</span><span>Build Monthly Subscription</span>
+      </div>
+      <div class="section-head">
+        <div class="section-eyebrow">Monthly Research Supply</div>
+        <h2 class="section-title">Select Your Monthly Peptides</h2>
+        <p class="section-sub">You can update your peptide selections before each billing cycle.</p>
+      </div>
+
+      <div class="product-layout" style="gap:2rem">
+        <div>
+          <div id="planSummary" style="background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:1rem;padding:1.5rem;margin-bottom:1.5rem">
+            <!-- JS fills -->
+          </div>
+          <div class="product-grid" id="selectGrid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"><!-- JS fills --></div>
+        </div>
+        <div style="min-width:280px">
+          <div style="background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:1rem;padding:1.5rem;position:sticky;top:6rem">
+            <h3 style="font-size:1.125rem;font-weight:700;margin-bottom:1rem;font-family:'Outfit',sans-serif">Subscription Summary</h3>
+            <div style="font-size:.875rem;color:hsl(var(--muted-foreground));margin-bottom:1rem">Selected Peptides</div>
+            <div id="selectedList" style="margin-bottom:1.5rem;font-size:.875rem"></div>
+            <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:1rem;padding-top:.75rem;border-top:1px solid hsl(var(--border))">
+              <span>Monthly Total</span><span id="monthlyTotal">$0</span>
+            </div>
+            <button class="btn btn-primary w-full press-effect" id="continueBtn">Continue to Subscription Checkout</button>
+            <p style="font-size:.75rem;color:hsl(var(--muted-foreground));margin-top:1rem;text-align:center">For research use only. Not medical advice.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footerHost"></div>
+  <script src="common.js"></script>
+  <script>
+    var PLANS = {
+      basic: { id: 'basic', name: 'Basic', price: 189, peptides: 2 },
+      standard: { id: 'standard', name: 'Standard', price: 329, peptides: 4 },
+      max: { id: 'max', name: 'Max', price: 529, peptides: 6 }
+    };
+    var plan = PLANS[new URLSearchParams(location.search).get('plan')] || PLANS.standard;
+    var selected = [];
+
+    fetch('products.json').then(function (r) { return r.json(); }).then(function (products) {
+      document.getElementById('planSummary').innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">' +
+          '<div><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:hsl(var(--muted-foreground));font-weight:600;margin-bottom:.25rem">Selected Plan</div>' +
+          '<div style="font-size:1.25rem;font-weight:700;font-family:\'Outfit\',sans-serif">' + plan.name + ' — ' + plan.peptides + ' peptides/month</div></div>' +
+          '<div style="font-size:1.5rem;font-weight:700;color:hsl(var(--primary))">$' + plan.price + '<span style="font-size:.875rem;color:hsl(var(--muted-foreground));font-weight:400">/mo</span></div>' +
+        '</div>';
+
+      var grid = document.getElementById('selectGrid');
+      grid.innerHTML = products.map(function (p) {
+        return '<div class="product-card" style="cursor:pointer" data-id="' + p.id + '" data-name="' + p.name.replace(/"/g, '&quot;') + '" data-price="' + p.current_price + '">' +
+          '<div class="product-img-wrap"><img class="product-img" src="' + p.image_url + '" alt="' + p.name + '"></div>' +
+          '<div class="product-body" style="padding:1rem">' +
+            '<div class="product-area">' + p.area + '</div>' +
+            '<div class="product-name" style="font-size:.9375rem">' + p.name + '</div>' +
+            '<div class="product-size" style="font-size:.75rem">' + p.size + '</div>' +
+            '<div class="product-price-row" style="margin-bottom:0"><span class="price-current" style="font-size:1rem">$' + p.current_price + '</span></div>' +
+          '</div>' +
+          '<div style="position:absolute;top:.5rem;right:.5rem;width:1.5rem;height:1.5rem;border-radius:9999px;border:2px solid hsl(var(--border));display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:hsl(var(--primary));background:hsl(var(--card))" class="sel-mark"></div>' +
+        '</div>';
+      }).join('');
+
+      function renderSelected() {
+        document.querySelectorAll('.product-card[data-id]').forEach(function (card) {
+          var isSel = selected.indexOf(card.getAttribute('data-id')) !== -1;
+          card.style.borderColor = isSel ? 'hsl(var(--primary))' : 'hsl(var(--border))';
+          card.style.boxShadow = isSel ? '0 0 0 1px hsl(var(--primary))' : 'none';
+          card.querySelector('.sel-mark').textContent = isSel ? '✓' : '';
+          card.querySelector('.sel-mark').style.borderColor = isSel ? 'hsl(var(--primary))' : 'hsl(var(--border))';
+          card.querySelector('.sel-mark').style.background = isSel ? 'hsl(var(--primary))' : 'hsl(var(--card))';
+          card.querySelector('.sel-mark').style.color = isSel ? '#fff' : 'transparent';
+        });
+        var list = selected.map(function (id) {
+          var p = products.find(function (x) { return x.id === id; });
+          return '<div style="display:flex;justify-content:space-between;padding:.375rem 0;border-bottom:1px dashed hsl(var(--border))"><span>' + p.name + ' (' + p.size + ')</span><span>$' + p.current_price + '</span></div>';
+        }).join('');
+        document.getElementById('selectedList').innerHTML = list || '<span style="color:hsl(var(--muted-foreground))">No peptides selected yet.</span>';
+        document.getElementById('monthlyTotal').textContent = '$' + plan.price;
+        var btn = document.getElementById('continueBtn');
+        btn.disabled = selected.length !== plan.peptides;
+        btn.style.opacity = btn.disabled ? 0.5 : 1;
+      }
+
+      document.querySelectorAll('.product-card[data-id]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var id = card.getAttribute('data-id');
+          var idx = selected.indexOf(id);
+          if (idx !== -1) {
+            selected.splice(idx, 1);
+          } else if (selected.length < plan.peptides) {
+            selected.push(id);
+          } else {
+            window.PGToast('Max ' + plan.peptides + ' peptides for ' + plan.name + ' plan');
+          }
+          renderSelected();
+        });
+      });
+
+      document.getElementById('continueBtn').addEventListener('click', function () {
+        if (selected.length !== plan.peptides) return;
+        var items = selected.map(function (id) {
+          var p = products.find(function (x) { return x.id === id; });
+          return p.name + ' (' + p.size + ')';
+        }).join(', ');
+        window.PGToast('Subscription ready: ' + plan.name + ' — ' + items);
+        // In production this redirects to payment checkout (Stripe/PayPal)
+        alert('Demo: subscription checkout would open here.\n\nPlan: ' + plan.name + '\nPeptides: ' + items + '\nMonthly: $' + plan.price + '\n\nFor research use only.');
+      });
+
+      renderSelected();
+    });
+  </script>
+</body>
+</html>

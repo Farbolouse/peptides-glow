@@ -1,0 +1,304 @@
+[
+  {
+    "id": "e3753269-7599-4fbf-a2b5-767b97d25c02",
+    "name": "BPC-157",
+    "size": "10mg",
+    "current_price": 98.0,
+    "original_price": 120.0,
+    "description": "BPC-157 peptide, also known as Body Protection Compound 157, is a synthetic pentadecapeptide utilized in gastric peptide stability studies and tissue-related in-vitro research.",
+    "tagline": "A gastric pentadecapeptide studied for its role in peptide stability and tissue-related signaling pathways.",
+    "image_url": "/images/products/bpc-157.webp",
+    "category": "peptide",
+    "area": "Tissue Repair",
+    "in_stock": true,
+    "stock_quantity": 16,
+    "storage": "Store at -20°C for long-term, 2-8°C for short-term use",
+    "research": [
+      "Tissue repair signaling pathways",
+      "Joint & tendon regeneration studies",
+      "Nerve growth factor modulation",
+      "Gastric mucosal integrity research"
+    ]
+  },
+  {
+    "id": "e40e793c-de45-4788-9e27-f28604ccb758",
+    "name": "Semax",
+    "size": "10mg",
+    "current_price": 75.0,
+    "original_price": null,
+    "description": "Synthetic peptide derived from ACTH for neuroprotective and cognitive pathway research.",
+    "tagline": "Synthetic peptide derived from ACTH for neuroprotective and cognitive pathway research.",
+    "image_url": "/images/products/semax.webp",
+    "category": "peptide",
+    "area": "Neuroprotection",
+    "in_stock": true,
+    "stock_quantity": 4,
+    "storage": "Store at -20°C, protect from light",
+    "research": [
+      "Neuroprotective pathway research",
+      "Cognitive function studies",
+      "Neuropeptide signaling"
+    ]
+  },
+  {
+    "id": "68d55011-da9c-4e52-9599-8d5f154b07ee",
+    "name": "DSIP",
+    "size": "10mg",
+    "current_price": 92.0,
+    "original_price": 120.0,
+    "description": "Delta Sleep–Inducing Peptide for neuropeptide characterization and receptor interaction analysis.",
+    "tagline": "Delta Sleep–Inducing Peptide for neuropeptide characterization and receptor interaction analysis.",
+    "image_url": "/images/products/dsip.webp",
+    "category": "peptide",
+    "area": "Neuroprotection",
+    "in_stock": true,
+    "stock_quantity": 6,
+    "storage": "Store at -20°C, protect from light",
+    "research": [
+      "Delta sleep-inducing mechanisms",
+      "Neuropeptide signaling research",
+      "Circadian rhythm modulation",
+      "CNS stress response studies"
+    ]
+  },
+  {
+    "id": "946b6297-d5d4-430e-9e06-6dc8fff173ce",
+    "name": "CJC-1295 (NO DAC)",
+    "size": "10mg",
+    "current_price": 95.0,
+    "original_price": 120.0,
+    "description": "GHRH receptor pathway peptide for analytical method development and receptor analysis.",
+    "tagline": "GHRH receptor pathway peptide for analytical method development and receptor analysis.",
+    "image_url": "/images/products/cjc-1295.webp",
+    "category": "peptide",
+    "area": "Metabolic Research",
+    "in_stock": true,
+    "stock_quantity": 9,
+    "storage": "Store at -20°C lyophilized, 2-8°C reconstituted",
+    "research": [
+      "Advanced GHRH pathway analysis",
+      "GH-IGF-1 axis research",
+      "Receptor differentiation studies"
+    ]
+  },
+  {
+    "id": "b1780c8e-811b-4680-9d28-96d3d7a1146c",
+    "name": "Ipamorelin",
+    "size": "10mg",
+    "current_price": 80.0,
+    "original_price": 109.0,
+    "description": "Ghrelin receptor peptide for GHS-R pathway investigation and analytical method development.",
+    "tagline": "Ghrelin receptor peptide for GHS-R pathway investigation and analytical method development.",
+    "image_url": "/images/products/ipamorelin.webp",
+    "category": "peptide",
+    "area": "Metabolic Research",
+    "in_stock": true,
+    "stock_quantity": 30,
+    "storage": "Store at -20°C lyophilized",
+    "research": [
+      "Ghrelin receptor selectivity studies",
+      "Growth hormone secretagogue pathways",
+      "Receptor binding specificity analysis"
+    ]
+  },
+  {
+    "id": "b585e164-ebd7-4efc-bb77-31f7390317b6",
+    "name": "Selank",
+    "size": "10mg",
+    "current_price": 75.0,
+    "original_price": null,
+    "description": "Synthetic peptide analog of tuftsin for anxiolytic pathway and immune modulation research.",
+    "tagline": "Synthetic peptide analog of tuftsin for anxiolytic pathway and immune modulation research.",
+    "image_url": "/images/products/selank.webp",
+    "category": "peptide",
+    "area": "Neuroprotection",
+    "in_stock": true,
+    "stock_quantity": 4,
+    "storage": "Store at -20°C, keep desiccated",
+    "research": [
+      "Anxiolytic pathway research",
+      "Immune modulation studies",
+      "Neuropeptide signaling"
+    ]
+  },
+  {
+    "id": "4e48f582-580c-4982-9761-28bf63daad19",
+    "name": "Tesamorelin",
+    "size": "10mg",
+    "current_price": 109.0,
+    "original_price": 120.0,
+    "description": "GHRH receptor pathway peptide for growth hormone–releasing hormone analysis.",
+    "tagline": "A growth hormone-releasing peptide studied for its neuroendocrine signaling properties.",
+    "image_url": "/images/products/tesamorelin.webp",
+    "category": "peptide",
+    "area": "Metabolic Research",
+    "in_stock": true,
+    "stock_quantity": 31,
+    "storage": "Store at -20°C lyophilized, 2-8°C reconstituted",
+    "research": [
+      "Growth hormone release kinetics",
+      "Hypothalamic-pituitary axis research",
+      "Age-related GH decline analysis"
+    ]
+  },
+  {
+    "id": "0ff1838f-76a6-4934-96c1-2e0a5857a423",
+    "name": "Sermorelin",
+    "size": "10mg",
+    "current_price": 90.0,
+    "original_price": 120.0,
+    "description": "GHRH receptor pathway peptide for growth hormone–releasing hormone evaluation.",
+    "tagline": "A synthetic GHRH analog used for receptor pathway analysis and endocrine signaling studies.",
+    "image_url": "/images/products/sermorelin.webp",
+    "category": "peptide",
+    "area": "Metabolic Research",
+    "in_stock": true,
+    "stock_quantity": 32,
+    "storage": "Store at -20°C lyophilized, 2-8°C reconstituted",
+    "research": [
+      "GHRH receptor pathway studies",
+      "Growth hormone release kinetics",
+      "Hypothalamic-pituitary axis research"
+    ]
+  },
+  {
+    "id": "8018c64f-c672-480c-a721-3c1189359f2d",
+    "name": "Wolverine (BPC-157 + TB-500)",
+    "size": "20mg / 20mg",
+    "current_price": 185.0,
+    "original_price": 235.0,
+    "description": "Combined BPC-157 + TB-500 blend for in-vitro research involving tissue repair pathway analysis and regeneration studies.",
+    "tagline": "Combined BPC-157 + TB-500 blend for in-vitro research involving tissue repair pathway analysis and regeneration studies.",
+    "image_url": "/images/products/wolverine.png",
+    "category": "peptide",
+    "area": "Tissue Repair",
+    "in_stock": true,
+    "stock_quantity": 17,
+    "storage": "Store at -20°C lyophilized",
+    "research": [
+      "Combined tissue repair signaling",
+      "Thymosin beta-4 pathway interaction",
+      "Multi-target regeneration studies"
+    ]
+  },
+  {
+    "id": "3fba01f9-b873-43a9-8b76-a96e06dbf07f",
+    "name": "MT-1",
+    "size": "10mg",
+    "current_price": 65.0,
+    "original_price": 90.0,
+    "description": "Melanotan I for melanocortin receptor pathway analysis and method development.",
+    "tagline": "Melanotan I for melanocortin receptor pathway analysis and method development.",
+    "image_url": "/images/products/mt-1.webp",
+    "category": "peptide",
+    "area": "Skin Science",
+    "in_stock": true,
+    "stock_quantity": 10,
+    "storage": "Store at -20°C, keep desiccated",
+    "research": [
+      "Melanocortin receptor activation studies",
+      "Melanin biosynthesis pathway research",
+      "Pigmentation signaling cascades"
+    ]
+  },
+  {
+    "id": "27244113-af77-47f6-b95c-494508900af0",
+    "name": "Semaglutide",
+    "size": "10mg",
+    "current_price": 98.0,
+    "original_price": null,
+    "description": "GLP-1 receptor agonist peptide for metabolic and appetite regulation research.",
+    "tagline": "A GLP-1 receptor agonist peptide studied for metabolic signaling and receptor pathway analysis.",
+    "image_url": "/images/products/semaglutide.webp",
+    "category": "peptide",
+    "area": "Metabolic Research",
+    "in_stock": true,
+    "stock_quantity": 30,
+    "storage": "Store at -20°C lyophilized, 2-8°C reconstituted",
+    "research": [
+      "GLP-1 receptor pathway studies",
+      "Metabolic signaling research",
+      "Appetite regulation analysis"
+    ]
+  },
+  {
+    "id": "0a51b092-0afe-4493-887c-35b49bcc52f9",
+    "name": "GLP-3RT",
+    "size": "10mg",
+    "current_price": 109.0,
+    "original_price": null,
+    "description": "Triple-agonist peptide targeting GLP-1, GIP, and glucagon receptors for advanced metabolic pathway research and receptor interaction analysis.",
+    "tagline": "A GLP-1 receptor agonist peptide studied for metabolic signaling and receptor pathway analysis.",
+    "image_url": "/images/products/glp-rt.webp",
+    "category": "peptide",
+    "area": "Metabolic Research",
+    "in_stock": true,
+    "stock_quantity": 32,
+    "storage": "Store at -20°C lyophilized",
+    "research": [
+      "Triple receptor agonism (GLP-1, GIP, glucagon)",
+      "Metabolic pathway signaling",
+      "Receptor interaction analysis"
+    ]
+  },
+  {
+    "id": "5201c26c-bee5-46ba-8821-f8f4e61d7bc8",
+    "name": "NAD+",
+    "size": "500mg",
+    "current_price": 198.0,
+    "original_price": null,
+    "description": "Nicotinamide Adenine Dinucleotide (high-dose) for redox biology and metabolic pathway analysis.",
+    "tagline": "A coenzyme central to metabolic processes, studied for its role in cellular energy and repair mechanisms.",
+    "image_url": "/images/products/nad-plus.webp",
+    "category": "peptide",
+    "area": "Longevity Research",
+    "in_stock": true,
+    "stock_quantity": 33,
+    "storage": "Store at -20°C, keep desiccated",
+    "research": [
+      "Cellular energy metabolism research",
+      "Sirtuin activation pathway studies",
+      "Redox biology & aging research"
+    ]
+  },
+  {
+    "id": "9fcac5d3-9b89-4ea8-81a0-a52bf78d082f",
+    "name": "NAD+",
+    "size": "100mg",
+    "current_price": 79.0,
+    "original_price": 135.0,
+    "description": "Nicotinamide Adenine Dinucleotide for redox biology and metabolic pathway analysis.",
+    "tagline": "A coenzyme central to metabolic processes, studied for its role in cellular energy and repair mechanisms.",
+    "image_url": "/images/products/nad-plus.webp",
+    "category": "peptide",
+    "area": "Longevity Research",
+    "in_stock": true,
+    "stock_quantity": 33,
+    "storage": "Store at -20°C, keep desiccated",
+    "research": [
+      "Cellular energy metabolism research",
+      "Sirtuin activation pathway studies",
+      "Redox biology & aging research"
+    ]
+  },
+  {
+    "id": "6872cdb6-afe8-4568-a7a9-b5538eff0f13",
+    "name": "GHK-CU",
+    "size": "100mg",
+    "current_price": 99.0,
+    "original_price": 149.0,
+    "description": "Copper Tripeptide-1 for peptide–metal interaction and binding assay systems.",
+    "tagline": "A copper-binding tripeptide researched for extracellular matrix signaling and cellular communication.",
+    "image_url": "/images/products/ghk-cu.webp",
+    "category": "peptide",
+    "area": "Skin Science",
+    "in_stock": true,
+    "stock_quantity": 36,
+    "storage": "Store at 2-8°C, keep desiccated",
+    "research": [
+      "Copper tripeptide-metal binding studies",
+      "Collagen & elastin pathway research",
+      "Tissue repair pathway analysis"
+    ]
+  }
+]
