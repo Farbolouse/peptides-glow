@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var BRAND = 'Peptides Glow';
+  var BRAND = 'FYRSTREN';
   var CART_KEY = 'pg_cart';
   var AGE_KEY = 'pg_age_verified';
 
@@ -243,7 +243,7 @@
         '<div class="container header-inner">' +
           '<a class="logo" href="index.html">' +
             '<img class="logo-img" src="images/logo.svg" alt="' + BRAND + '" onerror="this.style.display=\'none\'">' +
-            '<span class="logo-text">PEPTIDES <span class="text-primary">GLOW</span></span>' +
+            '<span class="logo-text">FYRSTREN <span class="text-primary">PEPTIDES</span></span>' +
           '</a>' +
           '<nav class="nav-desktop">' + links + '</nav>' +
           '<div class="header-actions">' +
@@ -270,7 +270,7 @@
             '<div class="footer-brand">' +
               '<a class="logo" href="index.html">' +
                 '<img class="logo-img" src="images/logo.svg" alt="' + BRAND + '" onerror="this.style.display=\'none\'">' +
-                '<span class="logo-text">PEPTIDES <span class="text-primary">GLOW</span></span>' +
+                '<span class="logo-text">FYRSTREN <span class="text-primary">PEPTIDES</span></span>' +
               '</a>' +
               '<p>Premium research-grade peptides with third-party verification. For laboratory research use only.</p>' +
             '</div>' +
